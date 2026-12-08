@@ -1,0 +1,56 @@
+name: Radix Tour Dependency Steward
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+      timezone: America/Sao_Paulo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dependency-steward
+  cancel-in-progress: false
+
+jobs:
+  merge-dependabot:
+    name: Merge passing Dependabot PRs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge PRs with passing CI and no conflicts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          prs="$(gh pr list --state open --json number,author,mergeable --jq '
+            .[]
+            | select(.author.login == "dependabot[bot]" or .author.login == "app/dependabot")
+            | [.number, .mergeable]
+            | @tsv
+          ')"
+
+          if [[ -z "$prs" ]]; then
+            echo "No open Dependabot PRs."
+            exit 0
+          fi
+
+          while IFS=$'\t' read -r number mergeable; do
+            if [[ "$mergeable" != "MERGEABLE" ]]; then
+              echo "Skipping #$number: merge state is $mergeable."
+              continue
+            fi
+
+            checks="$(gh pr checks "$number" --json name,state 2>/dev/null || true)"
+            ci_checks="$(jq '[.[] | select(.name == "check" or .name == "e2e")]' <<< "$checks")"
+            if ! jq -e 'length == 2 and all(.[]; .state == "SUCCESS")' <<< "$ci_checks" >/dev/null; then
+              echo "Skipping #$number: check and e2e must both pass."
+              continue
+            fi
+
+            gh pr merge "$number" --squash --delete-branch
+            echo "Merged #$number."
+          done <<< "$prs"
