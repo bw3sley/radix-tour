@@ -10,7 +10,7 @@ export function HeroCard() {
 
   return (
     <Tour.Content
-      className="z-50 w-68 rounded-2xl bg-popover px-4 pt-4 pb-3.5 text-left text-popover-foreground shadow-xl"
+      className="z-50 w-68 max-w-(--radix-popover-content-available-width) max-h-(--radix-popover-content-available-height) overflow-y-auto wrap-anywhere rounded-2xl bg-popover px-4 pt-4 pb-3.5 text-left text-popover-foreground shadow-xl"
       collisionPadding={12}
     >
       {parts.arrow ? <Tour.Arrow className="fill-popover" width={12} height={6} /> : null}
@@ -20,7 +20,7 @@ export function HeroCard() {
 
         {parts.close ? (
           <Tour.Close
-            className="-mt-px -mr-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-md text-popover-muted"
+            className="transition-colors duration-150 ease-snappy motion-reduce:transition-none hover:bg-popover-foreground/5 active:bg-popover-foreground/10 -mt-px -mr-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-md text-popover-muted"
             aria-label="Close tour"
           >
             <X size={15} strokeWidth={1.75} aria-hidden />
@@ -30,21 +30,21 @@ export function HeroCard() {
 
       <Tour.Description className="mt-1 text-sm leading-normal text-pretty text-popover-muted" />
 
-      <div className="mt-3.5 flex items-center justify-between gap-2">
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
         {parts.progress ? (
           <Tour.Progress className="font-mono text-xs font-medium text-popover-muted" />
         ) : (
           <span />
         )}
 
-        <div className="ml-auto flex gap-1.5">
+        <div className="ml-auto flex flex-wrap justify-end gap-1.5">
           {parts.back && !isFirst ? (
-            <Tour.Previous className="h-8 cursor-pointer rounded-md border border-popover-foreground/20 px-3 text-sm font-medium">
+            <Tour.Previous className="transition-colors duration-150 ease-snappy motion-reduce:transition-none hover:bg-popover-foreground/5 active:bg-popover-foreground/10 h-8 cursor-pointer rounded-md border border-popover-foreground/20 px-3 text-sm font-medium">
               Back
             </Tour.Previous>
           ) : null}
 
-          <Tour.Next className="h-8 cursor-pointer rounded-md bg-popover-foreground px-3 text-sm font-medium text-popover">
+          <Tour.Next className="transition-colors duration-150 ease-snappy motion-reduce:transition-none hover:bg-popover-foreground/90 active:bg-popover-foreground/80 h-8 cursor-pointer rounded-md bg-popover-foreground px-3 text-sm font-medium text-popover">
             {isLast ? "Done" : "Next"}
           </Tour.Next>
         </div>
