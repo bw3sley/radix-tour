@@ -6,29 +6,17 @@ import { animatePreview } from "../lib/animate-preview";
 
 const NAV_ITEM = "flex items-center gap-2 rounded-md px-1 md:px-2 py-1.5 text-muted-foreground";
 
-interface DemoDashboardProps {
-  orders?: typeof DEMO_ORDERS;
-  tourOpen: boolean;
-  interactionCase?: string;
-}
-
-export function DemoDashboard({
-  orders = DEMO_ORDERS,
-  tourOpen,
-  interactionCase,
-}: DemoDashboardProps) {
+export function DemoDashboard({ tourOpen }: { tourOpen: boolean }) {
   const panel = React.useRef<HTMLDivElement>(null);
-  const rows = React.useRef<HTMLTableSectionElement>(null);
-  const emptyMessage = React.useRef<HTMLParagraphElement>(null);
   const entrance = React.useRef<Animation | undefined>(undefined);
-  const empty = orders.length === 0;
+  const empty = DEMO_ORDERS.length === 0;
 
   React.useLayoutEffect(() => {
     if (performance.getEntriesByName("first-contentful-paint").length) {
       return;
     }
 
-    entrance.current = animatePreview(panel.current, 200, true);
+    entrance.current = animatePreview(panel.current);
 
     return () => entrance.current?.cancel();
   }, []);
@@ -39,21 +27,9 @@ export function DemoDashboard({
     }
   }, [tourOpen]);
 
-  React.useLayoutEffect(() => {
-    if (!interactionCase && !empty) {
-      return;
-    }
-
-    const animation = empty
-      ? animatePreview(emptyMessage.current, 150)
-      : animatePreview(rows.current, 160, false, 0.8);
-
-    return () => animation?.cancel();
-  }, [empty, interactionCase]);
-
   const counts = new Map(Object.keys(STATUS_STYLES).map((status) => [status, 0]));
 
-  for (const { status } of orders) {
+  for (const { status } of DEMO_ORDERS) {
     counts.set(status, (counts.get(status) ?? 0) + 1);
   }
 
@@ -122,7 +98,7 @@ export function DemoDashboard({
               className="flex max-w-full flex-wrap gap-1 self-start text-xs md:text-sm rounded-lg bg-secondary p-0.75 text-muted-foreground"
             >
               <div className="rounded-md bg-card px-2 py-1 font-medium text-foreground shadow-xs">
-                All {orders.length.toLocaleString("en-US")}
+                All {DEMO_ORDERS.length.toLocaleString("en-US")}
               </div>
               {Array.from(counts, ([status, count]) => (
                 <div key={status} className="px-2 py-1">
@@ -134,9 +110,7 @@ export function DemoDashboard({
 
           <div className="min-h-0 overflow-y-auto">
             {empty ? (
-              <p ref={emptyMessage} className="py-10 text-center text-muted-foreground">
-                No orders yet
-              </p>
+              <p className="py-10 text-center text-muted-foreground">No orders yet</p>
             ) : (
               <table className="block w-full md:table">
                 <thead className="hidden bg-card text-xs text-subtle-foreground md:sticky md:top-0 md:table-header-group">
@@ -147,8 +121,8 @@ export function DemoDashboard({
                     <th className="py-2 font-normal">Status</th>
                   </tr>
                 </thead>
-                <tbody ref={rows} className="block md:table-row-group">
-                  {orders.map((order) => (
+                <tbody className="block md:table-row-group">
+                  {DEMO_ORDERS.map((order) => (
                     <tr
                       key={order.id}
                       className="flex flex-wrap items-center justify-between gap-1 border-b py-2 md:table-row hover:bg-muted/50 transition-colors duration-150 ease-snappy motion-reduce:transition-none"

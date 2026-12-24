@@ -5,7 +5,6 @@ import * as Tour from "radix-tour";
 import * as React from "react";
 import { HERO_STEPS } from "../constants/hero-steps";
 import { usePlayground } from "../hooks/use-playground";
-import { DashboardPreview } from "./dashboard-preview";
 import { DemoDashboard } from "./demo-dashboard";
 import { HeroCard } from "./hero-card";
 
@@ -72,11 +71,7 @@ export function HeroDemo() {
         </a>
       </div>
 
-      {process.env.NODE_ENV === "development" ? (
-        <DashboardPreview tourOpen={open} />
-      ) : (
-        <DemoDashboard tourOpen={open} />
-      )}
+      <DemoDashboard tourOpen={open} />
 
       <div
         className="h-4 font-mono text-xs text-subtle-foreground opacity-0 transition-opacity duration-300 data-visible:opacity-100"
