@@ -1,5 +1,11 @@
 # radix-tour
 
+## 1.0.2
+
+### Patch Changes
+
+- 11b23ea: Redesign the documentation site's social preview and favicon around the tour spotlight.
+
 ## 1.0.1
 
 ### Patch Changes
