@@ -1,5 +1,4 @@
-import type {} from "takumi-js";
-import { SITE_IMAGE_COLORS, SITE_NAME } from "../constants/site";
+﻿import { SITE_IMAGE_COLORS, SITE_NAME } from "../constants/site";
 import { SpotlightMark } from "./spotlight-mark";
 
 export function OgImage() {
@@ -7,252 +6,212 @@ export function OgImage() {
 
   return (
     <div
-      tw="relative flex h-full w-full overflow-hidden"
       style={{
+        display: "flex",
+        width: "100%",
+        height: "100%",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "0 64px 0 72px",
         backgroundColor: colors.background,
         color: colors.foreground,
         fontFamily: "sans-serif",
       }}
     >
-      <div
-        tw="flex items-center"
-        style={{
-          position: "absolute",
-          top: 66,
-          left: 70,
-          gap: 14,
-        }}
-      >
-        <SpotlightMark size={42} />
-        <span style={{ fontSize: 28, fontWeight: 700, letterSpacing: -1 }}>{SITE_NAME}</span>
-      </div>
-
-      <div
-        tw="flex flex-col"
-        style={{
-          position: "absolute",
-          top: 182,
-          left: 70,
-          width: 440,
-          gap: 24,
-        }}
-      >
+      <div style={{ display: "flex", flexDirection: "column", width: 480 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <SpotlightMark size={48} />
+          <span style={{ fontSize: 31, fontWeight: 700, letterSpacing: -1 }}>{SITE_NAME}</span>
+        </div>
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            fontSize: 74,
-            fontWeight: 600,
-            lineHeight: 1.04,
-            letterSpacing: -4,
+            marginTop: 36,
+            fontSize: 76,
+            fontWeight: 700,
+            lineHeight: 1.02,
+            letterSpacing: -4.5,
           }}
         >
-          <span>Guide every</span>
-          <span>first step.</span>
+          <span>Product tours</span>
+          <span>for React.</span>
         </div>
-        <div style={{ width: 390, fontSize: 28, lineHeight: 1.35, color: colors.muted }}>
-          Composable product tours for React, built on Radix primitives.
-        </div>
-      </div>
-
-      <div
-        tw="flex items-center"
-        style={{
-          position: "absolute",
-          bottom: 60,
-          left: 70,
-          gap: 10,
-          fontSize: 18,
-          color: colors.subtle,
-        }}
-      >
-        <div style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent }} />
-        Built on Radix · unstyled
+        <span style={{ marginTop: 26, fontSize: 28, color: colors.muted }}>
+          Built on Radix primitives.
+        </span>
       </div>
 
       <div
         style={{
           display: "flex",
-          position: "absolute",
-          top: 112,
-          left: 560,
-          width: 584,
-          height: 390,
+          position: "relative",
+          width: 536,
+          height: 450,
           overflow: "hidden",
-          border: `1px solid ${colors.border}`,
-          borderRadius: 20,
-          backgroundColor: colors.card,
-          boxShadow: "0 24px 60px rgba(24, 24, 27, 0.13)",
+          borderRadius: 28,
+          backgroundColor: colors.foreground,
         }}
       >
         <div
           style={{
             display: "flex",
-            width: 143,
-            flexDirection: "column",
-            gap: 19,
-            padding: "22px 14px",
-            borderRight: `1px solid ${colors.border}`,
-            backgroundColor: "#faf9f7",
+            position: "absolute",
+            inset: "0 0 auto",
+            height: 62,
+            alignItems: "center",
+            gap: 8,
+            paddingLeft: 28,
+            borderBottom: `1px solid ${colors.panelLine}`,
           }}
         >
-          <div style={{ fontSize: 15, fontWeight: 700 }}>Crumb &amp; Co.</div>
+          {[0, 1, 2].map((dot) => (
+            <div
+              key={dot}
+              style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.panelMuted }}
+            />
+          ))}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            top: 62,
+            bottom: 0,
+            left: 0,
+            width: 112,
+            flexDirection: "column",
+            gap: 24,
+            padding: "36px 28px",
+            borderRight: `1px solid ${colors.panelLine}`,
+          }}
+        >
+          {[56, 44, 52].map((width) => (
+            <div
+              key={width}
+              style={{ width, height: 6, borderRadius: 3, backgroundColor: colors.panelMuted }}
+            />
+          ))}
+        </div>
+
+        <div
+          style={{
+            position: "absolute",
+            top: 119,
+            left: 146,
+            width: 106,
+            height: 12,
+            borderRadius: 6,
+            backgroundColor: colors.panelMuted,
+          }}
+        />
+        {[180, 246, 312, 378].map((top) => (
+          <div
+            key={top}
+            style={{
+              display: "flex",
+              position: "absolute",
+              top,
+              left: 146,
+              right: 32,
+              height: 48,
+              alignItems: "center",
+              paddingLeft: 16,
+              border: `1px solid ${colors.panelLine}`,
+              borderRadius: 9,
+            }}
+          >
+            <div
+              style={{ width: 68, height: 6, borderRadius: 3, backgroundColor: colors.panelMuted }}
+            />
+          </div>
+        ))}
+
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            top: 90,
+            right: 28,
+            width: 174,
+            height: 64,
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 5,
+            border: `2px solid ${colors.accent}`,
+            borderRadius: 15,
+          }}
+        >
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
-              gap: 7,
-              fontSize: 13,
-              color: colors.muted,
-            }}
-          >
-            <div
-              style={{
-                padding: "8px 10px",
-                borderRadius: 7,
-                backgroundColor: colors.card,
-                color: colors.foreground,
-              }}
-            >
-              Orders
-            </div>
-            <div style={{ padding: "8px 10px" }}>Products</div>
-            <div style={{ padding: "8px 10px" }}>Customers</div>
-            <div style={{ padding: "8px 10px" }}>Deliveries</div>
-          </div>
-        </div>
-
-        <div style={{ display: "flex", width: 440, flexDirection: "column", gap: 20, padding: 24 }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div
-              style={{
-                width: 174,
-                padding: "9px 12px",
-                border: `1px solid ${colors.border}`,
-                borderRadius: 7,
-                fontSize: 12,
-                color: colors.subtle,
-              }}
-            >
-              Search orders...
-            </div>
-            <div
-              style={{
-                padding: "9px 12px",
-                borderRadius: 7,
-                backgroundColor: colors.foreground,
-                fontSize: 12,
-                fontWeight: 700,
-                color: colors.card,
-              }}
-            >
-              + New order
-            </div>
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
-            <div style={{ fontSize: 25, fontWeight: 700 }}>Orders</div>
-            <div
-              style={{
-                display: "flex",
-                alignSelf: "flex-start",
-                gap: 6,
-                padding: 5,
-                borderRadius: 8,
-                backgroundColor: "#f5f4f1",
-                fontSize: 12,
-                color: colors.muted,
-              }}
-            >
-              <span
-                style={{
-                  padding: "5px 8px",
-                  borderRadius: 5,
-                  backgroundColor: colors.card,
-                  color: colors.foreground,
-                }}
-              >
-                All 24
-              </span>
-              <span style={{ padding: "5px 8px" }}>Baking 6</span>
-              <span style={{ padding: "5px 8px" }}>Ready 9</span>
-            </div>
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 12 }}>
-            {["Lúcia Ferreira", "Kofi Mensah", "Hana Sato"].map((name, index) => (
-              <div
-                key={name}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  padding: "12px 0",
-                  borderTop: `1px solid ${colors.border}`,
-                }}
-              >
-                <span style={{ color: colors.subtle }}>#{1042 - index}</span>
-                <span>{name}</span>
-                <span style={{ color: colors.muted }}>{index === 0 ? "Baking" : "Ready"}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          position: "absolute",
-          top: 124,
-          right: 63,
-          width: 122,
-          height: 52,
-          border: `3px solid ${colors.accent}`,
-          borderRadius: 12,
-        }}
-      />
-
-      <div
-        style={{
-          display: "flex",
-          position: "absolute",
-          top: 338,
-          right: 44,
-          width: 332,
-          flexDirection: "column",
-          gap: 13,
-          padding: 25,
-          borderRadius: 16,
-          backgroundColor: colors.foreground,
-          boxShadow: "0 18px 44px rgba(24, 24, 27, 0.24)",
-          color: colors.card,
-        }}
-      >
-        <div style={{ fontSize: 21, fontWeight: 700 }}>Add an order</div>
-        <div style={{ fontSize: 15, lineHeight: 1.35, color: colors.darkMuted }}>
-          Standing orders repeat every week.
-        </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginTop: 8,
-          }}
-        >
-          <span style={{ fontSize: 13, color: colors.darkMuted }}>4 of 4</span>
-          <span
-            style={{
-              padding: "8px 15px",
-              borderRadius: 6,
-              backgroundColor: colors.card,
+              width: "100%",
+              height: "100%",
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: 9,
+              backgroundColor: colors.accent,
               color: colors.foreground,
-              fontSize: 13,
+              fontSize: 22,
               fontWeight: 700,
             }}
           >
-            Done
+            New order
+          </div>
+        </div>
+
+        <div
+          style={{
+            position: "absolute",
+            top: 177,
+            right: 110,
+            width: 18,
+            height: 18,
+            transform: "rotate(45deg)",
+            borderRadius: 3,
+            backgroundColor: colors.card,
+          }}
+        />
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            top: 186,
+            right: 28,
+            width: 308,
+            flexDirection: "column",
+            padding: 24,
+            borderRadius: 16,
+            backgroundColor: colors.card,
+          }}
+        >
+          <span style={{ fontSize: 28, fontWeight: 700, letterSpacing: -0.7 }}>Add an order</span>
+          <span style={{ marginTop: 6, fontSize: 20, color: colors.muted }}>
+            Start a new order here.
           </span>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginTop: 21,
+            }}
+          >
+            <span style={{ fontSize: 18, color: colors.muted }}>Step 2 of 3</span>
+            <span
+              style={{
+                padding: "8px 17px",
+                borderRadius: 8,
+                backgroundColor: colors.foreground,
+                color: colors.card,
+                fontSize: 18,
+                fontWeight: 700,
+              }}
+            >
+              Next
+            </span>
+          </div>
         </div>
       </div>
     </div>

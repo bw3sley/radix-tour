@@ -1,6 +1,12 @@
-import { SITE_IMAGE_COLORS } from "../constants/site";
+﻿import { SITE_IMAGE_COLORS } from "../constants/site";
 
 export function SpotlightMark({ size }: { size: number }) {
+  const colors = SITE_IMAGE_COLORS;
+  const frame = size * 0.625;
+  const corner = size * 0.1875;
+  const stroke = size * 0.125;
+  const target = size * 0.25;
+
   return (
     <div
       style={{
@@ -9,41 +15,49 @@ export function SpotlightMark({ size }: { size: number }) {
         justifyContent: "center",
         width: size,
         height: size,
-        borderRadius: Math.round(size * 0.22),
-        backgroundColor: SITE_IMAGE_COLORS.foreground,
+        borderRadius: size * 0.25,
+        backgroundColor: colors.foreground,
       }}
     >
       <div
         style={{
           display: "flex",
+          position: "relative",
           alignItems: "center",
           justifyContent: "center",
-          width: Math.round(size * 0.6),
-          height: Math.round(size * 0.6),
-          borderRadius: Math.round(size * 0.15),
-          backgroundColor: SITE_IMAGE_COLORS.card,
+          width: frame,
+          height: frame,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: Math.round(size * 0.39),
-            height: Math.round(size * 0.39),
-            borderRadius: Math.round(size * 0.08),
-            backgroundColor: SITE_IMAGE_COLORS.foreground,
-          }}
-        >
+        {[
+          { top: 0, left: 0, rotation: 0 },
+          { top: 0, left: frame - corner, rotation: 90 },
+          { top: frame - corner, left: frame - corner, rotation: 180 },
+          { top: frame - corner, left: 0, rotation: 270 },
+        ].map(({ top, left, rotation }) => (
           <div
+            key={rotation}
             style={{
-              width: Math.round(size * 0.17),
-              height: Math.round(size * 0.17),
-              borderRadius: Math.round(size * 0.09),
-              backgroundColor: SITE_IMAGE_COLORS.accent,
+              position: "absolute",
+              top,
+              left,
+              width: corner,
+              height: corner,
+              borderTop: `${stroke}px solid ${colors.card}`,
+              borderLeft: `${stroke}px solid ${colors.card}`,
+              borderTopLeftRadius: stroke * 0.75,
+              transform: `rotate(${rotation}deg)`,
             }}
           />
-        </div>
+        ))}
+        <div
+          style={{
+            width: target,
+            height: target,
+            borderRadius: target / 2,
+            backgroundColor: colors.accent,
+          }}
+        />
       </div>
     </div>
   );

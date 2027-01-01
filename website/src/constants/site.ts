@@ -9,14 +9,13 @@ export const SITE_URL = "https://tour.bw3sley.dev";
 /** Keep this literal in sync with --background in globals.css. */
 export const SITE_THEME_COLOR = "#fbfaf8";
 
-/** Keep these renderer colors in sync with the matching globals.css tokens. */
+/** Palette shared by the social card and site icons. */
 export const SITE_IMAGE_COLORS = {
   background: SITE_THEME_COLOR,
   foreground: "#18181b",
   card: "#ffffff",
   muted: "#6b6a66",
-  subtle: "#a3a19b",
-  border: "#e8e6e1",
-  accent: "#c74007",
-  darkMuted: "#a1a1aa",
+  accent: "#ff9259",
+  panelLine: "#36363b",
+  panelMuted: "#5c5c64",
 } as const;
